@@ -1141,7 +1141,8 @@ impl WaylandWindowStatePtr {
                             state.resize_throttle = true;
                         }
                         if !configure.fullscreen && !configure.maximized {
-                            if got_unmaximized {
+                            // Only a 0x0 unmaximize leaves the size to the client.
+                            if got_unmaximized && configure.size.is_none() {
                                 configure.size = Some(state.window_bounds.size);
                             } else if state.surface_state.xdg_surface().is_some() {
                                 // Only xdg sizes describe window geometry excluding client insets.
